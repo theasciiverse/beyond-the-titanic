@@ -97,3 +97,15 @@ LINERITE, SPECIAL) are not built.
 - `.github/workflows/release.yml`: builds, tests and releases all of it
   on a tag.
 - `.gitignore`: build output of the above.
+
+## Windows ARM64
+
+- v1.0+20140609-av.2 adds a native Windows ARM64 build
+  (aarch64-pc-windows-gnu): Free Pascal 3.2 has no aarch64-win64 target,
+  so `asciiverse/build-windows-arm64.sh` builds the aarch64-win64 cross
+  compiler and RTL of a pinned Free Pascal development commit (d0a14166,
+  bootstrapped by 3.2.2, clang as the assembler; theasciiverse/gearhead-2's
+  route) and then the game with it. No source change; x64 is still built
+  with 3.2.2.
+- macOS archives in v1.0+20140609-av.2 are carried over unchanged from
+  v1.0+20140609-av.1 (Mac runners oversubscribed; no Mac-side change).
